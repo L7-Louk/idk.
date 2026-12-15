@@ -1,0 +1,1504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="F7 Prime - Power, Performance and Stability.">
+
+    <title>F7 Prime | Official Website</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+
+/* =========================================
+   F7 PRIME - COMPLETE LUXURY THEME
+========================================= */
+
+:root {
+    --bg: #080808;
+    --surface: #151012;
+    --red: #a51e35;
+    --red-light: #e63956;
+    --text: #ffffff;
+    --muted: #a69a9d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* BACKGROUND */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #080808;
+}
+
+.red-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: #a51e35;
+    filter: blur(160px);
+    opacity: .18;
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    top: 5%;
+    left: -200px;
+}
+
+.glow-two {
+    bottom: -200px;
+    right: -150px;
+    animation-delay: -6s;
+}
+
+@keyframes glowMove {
+    from { transform: translate(0,0) scale(.9); }
+    to { transform: translate(120px,-80px) scale(1.3); }
+}
+
+/* PARTICLES */
+
+#particles {
+    position: absolute;
+    inset: 0;
+}
+
+.particle {
+    position: absolute;
+    background: #ff526f;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff526f;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* CONTENT LAYER */
+
+.navbar,
+.team-section,
+.hero,
+.section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,8,.82);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--red-light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links .official-link {
+    color: var(--red-light);
+}
+
+/* TEAM SECTION */
+
+.team-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.team-subtitle {
+    color: #e63956;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.team-heading {
+    color: white;
+    font-size: clamp(28px,5vw,45px);
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.team-heading span {
+    color: #e63956;
+    text-shadow: 0 0 20px #e63956;
+}
+
+.team-description {
+    color: #93878b;
+    font-size: 14px;
+    margin-bottom: 50px;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px;
+}
+
+.team-card {
+    --card-color: #ff284d;
+    --card-glow: #ff173e;
+    --card-shadow: rgba(255,25,65,.2);
+
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+    min-height: 320px;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(35,20,25,.95),
+        rgba(12,10,11,.95)
+    );
+    border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(15px);
+    transition: .4s ease;
+}
+
+.team-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-glow);
+    filter: blur(90px);
+    opacity: .35;
+    pointer-events: none;
+    transition: .4s;
+}
+
+.team-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: var(--card-color);
+    box-shadow: 0 15px 50px var(--card-shadow);
+}
+
+.team-card:hover::before {
+    opacity: .8;
+    transform: translateX(-50%) scale(1.5);
+}
+
+/* INDIVIDUAL CARD COLORS */
+
+.owner-card {
+    --card-color: #ff284d;
+    --card-glow: #ff173e;
+    --card-shadow: rgba(255,25,65,.2);
+}
+
+.co-owner-card {
+    --card-color: #bd3854;
+    --card-glow: #a51e35;
+    --card-shadow: rgba(165,30,53,.2);
+}
+
+.staff-card {
+    --card-color: #e05a72;
+    --card-glow: #c52d4b;
+    --card-shadow: rgba(197,45,75,.2);
+}
+
+/* TEAM ICONS */
+
+.team-icon {
+    position: relative;
+    z-index: 2;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    border-radius: 18px;
+    font-size: 28px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: .4s;
+}
+
+.team-card:hover .team-icon {
+    transform: translateY(-5px) rotate(-5deg);
+}
+
+/* TEAM ROLE */
+
+.team-role {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    color: #ff526f;
+}
+
+/* TEAM NAMES */
+
+.team-name {
+    position: relative;
+    z-index: 2;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.owner-card .team-name {
+    color: #ff284d;
+    text-shadow:
+        0 0 5px #ff284d,
+        0 0 15px rgba(255,40,77,.8),
+        0 0 35px rgba(255,40,77,.45);
+}
+
+.nawaf-name {
+    color: #e05a72;
+    text-shadow:
+        0 0 10px rgba(224,90,114,.7),
+        0 0 30px rgba(224,90,114,.3);
+}
+
+.staff-name {
+    color: #f18a9d;
+    text-shadow: 0 0 12px rgba(241,138,157,.6);
+}
+
+/* OWNER GLITCH */
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glitch::before {
+    color: #ff003c;
+}
+
+.glitch::after {
+    color: #ffffff;
+}
+
+.owner-card:hover .glitch {
+    animation: ownerGlitch .25s infinite;
+}
+
+.owner-card:hover .glitch::before {
+    opacity: .8;
+    animation: glitchBefore .3s infinite;
+}
+
+.owner-card:hover .glitch::after {
+    opacity: .7;
+    animation: glitchAfter .3s infinite;
+}
+
+@keyframes ownerGlitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(-2px,1px); }
+    50% { transform: translate(2px,-1px); }
+    75% { transform: translate(-1px,-1px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes glitchBefore {
+    0% {
+        clip-path: inset(10% 0 75% 0);
+        transform: translate(-3px);
+    }
+    50% {
+        clip-path: inset(50% 0 20% 0);
+        transform: translate(3px);
+    }
+    100% {
+        clip-path: inset(80% 0 5% 0);
+        transform: translate(-2px);
+    }
+}
+
+@keyframes glitchAfter {
+    0% {
+        clip-path: inset(70% 0 5% 0);
+        transform: translate(3px);
+    }
+    50% {
+        clip-path: inset(15% 0 65% 0);
+        transform: translate(-3px);
+    }
+    100% {
+        clip-path: inset(40% 0 30% 0);
+        transform: translate(2px);
+    }
+}
+
+/* TEAM DESCRIPTION */
+
+.team-info {
+    position: relative;
+    z-index: 2;
+    color: #a99a9f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* TEAM LINES */
+
+.team-line {
+    height: 1px;
+    width: 55px;
+    margin: 25px auto;
+    transition: .4s;
+}
+
+.owner-line {
+    background: #ff284d;
+    box-shadow: 0 0 15px #ff284d;
+}
+
+.nawaf-line {
+    background: #bd3854;
+    box-shadow: 0 0 15px #bd3854;
+}
+
+.staff-line {
+    background: #e05a72;
+    box-shadow: 0 0 15px #e05a72;
+}
+
+.team-card:hover .team-line {
+    width: 100px;
+}
+
+/* TEAM STATUS */
+
+.team-status {
+    position: relative;
+    z-index: 2;
+    color: #81767a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.team-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #ff526f;
+    box-shadow: 0 0 10px #ff526f;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 120px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.subtitle,
+.section-subtitle {
+    color: var(--red-light);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(65px,12vw,120px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    text-shadow: 0 0 45px rgba(230,57,86,.2);
+}
+
+.hero h1 span {
+    background: linear-gradient(120deg,#a51e35,#ff526f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 550px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.primary-btn {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 0 25px rgba(165,30,53,.25);
+}
+
+.primary-btn:hover {
+    background: var(--red-light);
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(230,57,86,.4);
+}
+
+.secondary-btn {
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+}
+
+.secondary-btn:hover {
+    border-color: var(--red-light);
+    color: var(--red-light);
+    transform: translateY(-4px);
+}
+
+.version-info {
+    margin-top: 35px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #e63956;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #e63956;
+    margin-right: 6px;
+}
+
+.version-label {
+    color: #e63956;
+    margin-left: 8px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section h2 span {
+    color: var(--red-light);
+}
+
+.section > p:not(.section-subtitle) {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SCRIPT CARD */
+
+.script-card,
+.coming-soon {
+    max-width: 550px;
+    margin: 35px auto 0;
+    padding: 28px;
+    background: rgba(25,17,20,.85);
+    border: 1px solid rgba(230,57,86,.2);
+    border-radius: 15px;
+    text-align: left;
+    backdrop-filter: blur(15px);
+    transition: .3s;
+}
+
+.script-card:hover,
+.coming-soon:hover {
+    border-color: rgba(230,57,86,.6);
+    transform: translateY(-5px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-top h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.card-top p {
+    color: var(--muted);
+}
+
+.latest-badge {
+    color: #ff526f;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.script-version {
+    margin-top: 25px;
+    color: #ff526f;
+    font-size: 12px;
+}
+
+.script-description {
+    margin-top: 15px;
+    color: #999;
+    line-height: 1.7;
+}
+
+.script-code {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #0b090a;
+    color: #dca5b2;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.copy-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--red);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.copy-btn:hover {
+    background: var(--red-light);
+    box-shadow: 0 0 25px rgba(230,57,86,.3);
+}
+
+.copy-btn:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.copy-status {
+    margin-top: 12px;
+    color: #ff526f;
+    font-size: 12px;
+    text-align: center;
+    min-height: 15px;
+}
+
+/* PREMIUM */
+
+.coming-soon {
+    text-align: center;
+}
+
+.coming-soon span {
+    color: #e63956;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.coming-soon h3 {
+    margin: 20px 0 10px;
+    color: white;
+}
+
+/* SUPPORT */
+
+.support-btn {
+    margin-top: 25px;
+}
+
+/* OFFICIAL WEBSITE */
+
+.official-section {
+    border-top: 1px solid rgba(255,255,255,.05);
+}
+
+.official-button {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #999;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--red-light);
+}
+
+.copyright {
+    font-size: 11px;
+}
+
+/* HERO ANIMATION */
+
+.hero > * {
+    animation: fadeUp 1s ease both;
+}
+
+.hero > *:nth-child(1) { animation-delay: .1s; }
+.hero > *:nth-child(2) { animation-delay: .25s; }
+.hero > *:nth-child(3) { animation-delay: .4s; }
+.hero > *:nth-child(4) { animation-delay: .55s; }
+.hero > *:nth-child(5) { animation-delay: .7s; }
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .team-container {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 15px 5%;
+        min-height: 70px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 90px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .team-container {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: auto;
+    }
+
+    .team-section {
+        padding: 75px 20px;
+    }
+
+    .team-card {
+        min-height: 300px;
+    }
+
+    .team-name {
+        font-size: 32px;
+    }
+}
+
+/* =========================================
+   PRO LAYER - fonts, calm colors, soft motion
+========================================= */
+:root {
+    --bg: #0b090c;
+    --red: #b3243f;
+    --red-light: #f0566f;
+    --text: #ede9ea;
+    --muted: #a79da1;
+    --display: "Unbounded", sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: "Manrope", system-ui, sans-serif; color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.background-effects { background: var(--bg); }
+::selection { background: rgba(240,86,111,.35); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red-light); outline-offset: 3px; }
+section[id] { scroll-margin-top: 85px; }
+
+/* Typography */
+.logo, .footer-logo, .team-heading, .hero h1, .section h2, .team-name, .card-top h3, .coming-soon h3 {
+    font-family: var(--display);
+}
+.logo, .footer-logo { font-size: 20px; font-weight: 800; letter-spacing: 0; }
+.team-heading, .section h2 { font-size: clamp(25px,4vw,38px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.hero h1 { font-size: clamp(46px,10vw,104px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+.team-name { font-size: 27px; font-weight: 600; letter-spacing: 0; }
+.subtitle, .section-subtitle, .team-subtitle { letter-spacing: 2px; font-size: 11px; opacity: .85; }
+.team-role { letter-spacing: 1px; font-size: 11px; }
+.team-status { letter-spacing: 1px; font-size: 10px; }
+.description { font-size: 17px; }
+.script-code { font-family: "JetBrains Mono", monospace; direction: ltr; border: 1px solid rgba(255,255,255,.06); }
+
+/* Softer glow */
+.team-heading span, .hero h1, .owner-card .team-name, .nawaf-name, .staff-name { text-shadow: 0 0 28px rgba(240,86,111,.25); }
+.red-glow { opacity: .12; animation-duration: 24s; }
+.particle { box-shadow: 0 0 6px rgba(255,82,111,.6); }
+@keyframes particleFloat {
+    0% { transform: translateY(0); opacity: 0; }
+    20%, 70% { opacity: .45; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+.owner-card:hover .glitch,
+.owner-card:hover .glitch::before,
+.owner-card:hover .glitch::after { animation: none; opacity: 1; }
+.owner-card:hover .glitch::before,
+.owner-card:hover .glitch::after { opacity: 0; }
+
+/* Navigation */
+.navbar { min-height: 76px; background: rgba(11,9,12,.55); transition: background .4s, box-shadow .4s; }
+.navbar.scrolled { background: rgba(11,9,12,.9); box-shadow: 0 10px 35px rgba(0,0,0,.35); }
+.navbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, var(--red), var(--red-light));
+    transform-origin: left; transform: scaleX(var(--progress,0));
+}
+.nav-links a { position: relative; font-size: 14px; font-weight: 500; }
+.nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+    border-radius: 2px; background: var(--red-light);
+    transform: scaleX(0); transition: transform .35s var(--ease);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* Cards with cursor light */
+.team-card, .script-card, .coming-soon {
+    background:
+        radial-gradient(320px circle at var(--mx,50%) var(--my,-30%), rgba(240,86,111,.13), transparent 70%),
+        linear-gradient(160deg, rgba(27,21,25,.94), rgba(15,13,16,.94));
+    border-radius: 22px;
+    transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(0,0,0,.45); }
+.team-card::before { opacity: .2; }
+.team-card:hover::before { opacity: .35; }
+
+/* Buttons */
+.primary-btn, .secondary-btn, .copy-btn { font-family: inherit; font-weight: 800; border-radius: 12px; }
+.primary-btn, .copy-btn { background: linear-gradient(135deg, var(--red), #d63a57); }
+.primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); }
+.primary-btn, .secondary-btn, .copy-btn { transition: transform .3s var(--ease), box-shadow .3s, filter .3s, border-color .3s; }
+.primary-btn:hover, .copy-btn:hover { filter: brightness(1.1); }
+
+/* Gentle reveal on scroll */
+.reveal {
+    opacity: 0; translate: 0 22px;
+    transition: opacity .8s ease var(--d,0s), translate .8s var(--ease) var(--d,0s),
+        transform .4s var(--ease), border-color .4s, box-shadow .4s;
+}
+.reveal.in { opacity: 1; translate: 0 0; }
+
+@media (max-width: 650px) {
+    .nav-links a { font-size: 12px; }
+    .description { font-size: 15px; }
+    section[id] { scroll-margin-top: 130px; }
+}
+
+/* =========================================
+   TEAM ICONS + SITE-WIDE SOFT MOTION
+========================================= */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinAng { to { --ang: 360deg; } }
+@keyframes shine { to { background-position: 200% 0; } }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes ripple { 0% { transform: scale(.95); opacity: .5; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes breathe { 50% { opacity: .72; } }
+@keyframes pageIn { from { opacity: 0; } }
+
+body { animation: pageIn .9s ease both; }
+.owner-card { --c: #f2c66d; --card-color: #f2c66d; --card-glow: #d9a441; --card-shadow: rgba(242,198,109,.2); }
+.co-owner-card { --c: #ff6b88; --card-color: #ff6b88; --card-glow: #e8334f; --card-shadow: rgba(255,107,136,.2); }
+.staff-card { --c: #8fb4ff; --card-color: #8fb4ff; --card-glow: #5b84e6; --card-shadow: rgba(143,180,255,.2); }
+
+/* Team icons */
+.team-icon {
+    width: 72px; height: 72px; border-radius: 50%; color: var(--c);
+    border-color: color-mix(in srgb, var(--c) 30%, transparent);
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 22%, transparent), rgba(255,255,255,.02) 70%);
+    box-shadow: 0 0 30px -8px color-mix(in srgb, var(--c) 55%, transparent);
+    transition: transform .5s var(--ease);
+}
+.team-card:hover .team-icon { transform: translateY(-4px) scale(1.06); }
+.team-icon svg { width: 34px; height: 34px; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 55%, transparent)); }
+.team-icon::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1.5px solid transparent;
+    border-top-color: var(--c); border-right-color: color-mix(in srgb, var(--c) 35%, transparent); animation: spin 7s linear infinite; }
+.team-icon::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--c); animation: ripple 3.6s ease-out infinite; }
+.orbit { position: absolute; inset: -17px; pointer-events: none; animation: spin 11s linear infinite reverse; }
+.orbit::after { content: ""; position: absolute; top: 0; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.staff-icon .orbit { animation-direction: normal; animation-duration: 15s; }
+.owner-icon svg { animation: bob 3.6s ease-in-out infinite; }
+.co-owner-icon svg, .staff-icon svg { animation: breathe 3.2s ease-in-out infinite; }
+.team-role, .team-status { color: var(--c); }
+.team-card .team-line { background: linear-gradient(90deg, transparent, var(--c), transparent); box-shadow: 0 0 15px color-mix(in srgb, var(--c) 60%, transparent); }
+.team-dot { background: var(--c); box-shadow: 0 0 10px var(--c); animation: breathe 2.4s ease-in-out infinite; }
+.team-name {
+    background: linear-gradient(100deg, var(--c) 0%, #fff 25%, var(--c) 50%, var(--c) 100%); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    text-shadow: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c) 35%, transparent)); animation: shine 8s linear infinite;
+}
+
+/* 3D tilt + glowing rim on cards */
+.team-card { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+.team-card:hover { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px); }
+.script-card, .coming-soon { position: relative; }
+.team-card::after, .script-card::after, .coming-soon::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .5s;
+    background: conic-gradient(from var(--ang), transparent 0 65%, var(--c, #f0566f) 85%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: spinAng 7s linear infinite;
+}
+.team-card:hover::after { opacity: .9; }
+.script-card::after, .coming-soon::after { opacity: .5; }
+
+/* Shared accents */
+.hero h1 span, .team-heading span, .section h2 span, .logo span, .footer-logo span {
+    background: linear-gradient(100deg, var(--red-light) 0%, #ffc9d1 25%, var(--red-light) 50%, var(--red-light) 100%); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    text-shadow: none; animation: shine 9s linear infinite;
+}
+.hero h1 span, .team-heading span { display: inline-block; filter: drop-shadow(0 0 22px rgba(240,86,111,.3)); }
+.section h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 16px auto 0; border-radius: 3px;
+    background: linear-gradient(90deg, var(--red), var(--red-light)); transform: scaleX(0); transition: transform .9s var(--ease) .3s; }
+.section h2.in::after { transform: scaleX(1); }
+.section::before { content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(240,86,111,.25), transparent); }
+.primary-btn, .secondary-btn, .copy-btn { position: relative; overflow: hidden; }
+.primary-btn::after, .secondary-btn::after, .copy-btn::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.2) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s var(--ease); }
+.primary-btn:hover::after, .secondary-btn:hover::after, .copy-btn:hover::after { transform: translateX(120%); }
+.footer-links a { position: relative; }
+.footer-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--red-light); transform: scaleX(0); transition: transform .35s var(--ease); }
+.footer-links a:hover::after { transform: scaleX(1); }
+.version-info { animation: bob 6s ease-in-out infinite; }
+.latest-badge, .coming-soon span { animation: breathe 3.5s ease-in-out infinite; }
+.cursor-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,86,111,.11), transparent 65%); pointer-events: none; will-change: transform; }
+
+</style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background-effects">
+        <div class="red-glow glow-one"></div>
+        <div class="red-glow glow-two"></div>
+        <div id="particles"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            F7 <span>PRIME</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#team">Team</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#premium">Premium</a>
+            <a href="#support">Support</a>
+        </div>
+    </nav>
+
+    <!-- TEAM SECTION - FIRST -->
+    <section id="team" class="team-section">
+
+        <p class="team-subtitle">THE MINDS BEHIND THE PROJECT</p>
+
+        <h2 class="team-heading">
+            THE PEOPLE BEHIND <span>F7</span>
+        </h2>
+
+        <p class="team-description">
+            Built with passion. Driven by excellence.
+        </p>
+
+        <div class="team-container">
+
+            <!-- OWNER -->
+            <div class="team-card owner-card">
+                <div class="team-icon owner-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4.2L12 5l4.5 7.2L21 8l-1.8 11H4.8L3 8z"/><path d="M6 21.5h12"/></svg><i class="orbit"></i></div>
+
+                <div class="team-role">FOUNDER & OWNER</div>
+
+                <h3 class="team-name glitch" data-text="LOUK">
+                    LOUK
+                </h3>
+
+                <p class="team-info">
+                    Founder of F7 Prime
+                </p>
+
+                <div class="team-line owner-line"></div>
+
+                <div class="team-status">
+                    <span class="team-dot"></span>
+                    PROJECT OWNER
+                </div>
+            </div>
+
+            <!-- CO-OWNER -->
+            <div class="team-card co-owner-card">
+                <div class="team-icon co-owner-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6l1-8z"/></svg><i class="orbit"></i></div>
+
+                <div class="team-role">CO-OWNER</div>
+
+                <h3 class="team-name nawaf-name">
+                    NAWAF
+                </h3>
+
+                <p class="team-info">
+                    Co-Owner of F7 Prime
+                </p>
+
+                <div class="team-line nawaf-line"></div>
+
+                <div class="team-status">
+                    <span class="team-dot"></span>
+                    PROJECT MANAGEMENT
+                </div>
+            </div>
+
+            <!-- F7 TEAM -->
+            <div class="team-card staff-card">
+                <div class="team-icon staff-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 2.8v6c0 4.8-3.2 8.4-7.5 10.2-4.3-1.8-7.5-5.4-7.5-10.2v-6L12 2.5z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg><i class="orbit"></i></div>
+
+                <div class="team-role">ADMIN DEVELOPERS</div>
+
+                <h3 class="team-name staff-name">
+                    F7 TEAM
+                </h3>
+
+                <p class="team-info">
+                    The people behind F7 Prime.
+                </p>
+
+                <div class="team-line staff-line"></div>
+
+                <div class="team-status">
+                    <span class="team-dot"></span>
+                    OFFICIAL TEAM
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+
+        <p class="subtitle">
+            WELCOME TO THE OFFICIAL WEBSITE
+        </p>
+
+        <h1>F7 <span>PRIME</span></h1>
+
+        <p class="description">
+            Power. Performance. Stability.
+            Experience the next level of Roblox scripting.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#scripts" class="primary-btn">
+                Explore Scripts
+            </a>
+
+            <a href="https://discord.gg/EqkWU6Sy9P"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="secondary-btn">
+                Join Community
+            </a>
+        </div>
+
+        <div class="version-info">
+            <span class="status-dot"></span>
+            F7 PRIME V3.5
+            <span class="version-label">LATEST VERSION</span>
+        </div>
+
+    </section>
+
+    <!-- SCRIPTS -->
+    <section id="scripts" class="section">
+
+        <p class="section-subtitle">OUR PROJECTS</p>
+
+        <h2>Our <span>Scripts</span></h2>
+
+        <p>Discover the latest F7 Prime releases.</p>
+
+        <div class="script-card">
+
+            <div class="card-top">
+                <div>
+                    <h3>F7 Prime</h3>
+                    <p>Universal Roblox Script</p>
+                </div>
+
+                <span class="latest-badge">LATEST</span>
+            </div>
+
+            <div class="script-version">
+                VERSION 3.5
+            </div>
+
+            <p class="script-description">
+                Powerful features, optimized performance
+                and a smooth user experience.
+            </p>
+
+            <div class="script-code">
+                loadstring(game:HttpGet("https://pastebin.com/raw/zF8WaPqn"))()
+            </div>
+
+            <button class="copy-btn" id="copyScript">
+                COPY SCRIPT
+            </button>
+
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+
+        </div>
+    </section>
+
+    <!-- PREMIUM -->
+    <section id="premium" class="section">
+
+        <p class="section-subtitle">EXCLUSIVE EXPERIENCE</p>
+
+        <h2>F7 <span>Premium</span></h2>
+
+        <p>Exclusive features and premium experiences.</p>
+
+        <div class="coming-soon">
+            <span>COMING SOON</span>
+            <h3>Something Powerful Is Coming.</h3>
+            <p>Stay tuned for future updates.</p>
+        </div>
+
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="section">
+
+        <p class="section-subtitle">WE ARE HERE FOR YOU</p>
+
+        <h2>Need <span>Support?</span></h2>
+
+        <p>
+            Join our official Discord community
+            for support and announcements.
+        </p>
+
+        <a href="https://discord.gg/EqkWU6Sy9P"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="primary-btn support-btn">
+            JOIN DISCORD ↗
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            F7 <span>PRIME</span>
+        </div>
+
+        <p>Power. Performance. Stability.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#team">Our Team</a>
+            <a href="#scripts">Scripts</a>
+            <a href="#premium">Premium</a>
+            <a href="#support">Support</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 F7 Prime. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script>
+
+/* =========================================
+   F7 PRIME - PARTICLE SYSTEM
+========================================= */
+
+(() => {
+    "use strict";
+
+    const particleContainer = document.getElementById("particles");
+
+    if (particleContainer) {
+        const PARTICLE_COUNT = 24;
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+
+            particle.style.animationDuration =
+                (Math.random() * 18 + 18) + "s";
+
+            particle.style.animationDelay =
+                (Math.random() * -20) + "s";
+
+            const size = Math.random() * 3 + 1;
+
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+
+            particleContainer.appendChild(particle);
+        }
+    }
+
+    /* =====================================
+       F7 PRIME - COPY SCRIPT
+    ===================================== */
+
+    const scriptCode =
+        'loadstring(game:HttpGet("https://pastebin.com/raw/zF8WaPqn"))()';
+
+    const copyButton = document.getElementById("copyScript");
+    const copyStatus = document.getElementById("copyStatus");
+
+    async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        const success = document.execCommand("copy");
+
+        textarea.remove();
+
+        if (!success) {
+            throw new Error("Copy failed");
+        }
+    }
+
+    if (copyButton && copyStatus) {
+        copyButton.addEventListener("click", async () => {
+            copyButton.disabled = true;
+
+            try {
+                await copyText(scriptCode);
+
+                copyButton.textContent = "COPIED!";
+                copyStatus.textContent = "✓ Script copied successfully!";
+
+            } catch (error) {
+                copyButton.textContent = "COPY FAILED";
+                copyStatus.textContent =
+                    "Unable to copy. Please try again.";
+
+            } finally {
+                setTimeout(() => {
+                    copyButton.textContent = "COPY SCRIPT";
+                    copyButton.disabled = false;
+                    copyStatus.textContent = "";
+                }, 2500);
+            }
+        });
+    }
+
+    /* =====================================
+       F7 PRIME - SOFT EFFECTS
+    ===================================== */
+
+    const navbar = document.querySelector(".navbar");
+
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+        navbar.style.setProperty("--progress", max > 0 ? window.scrollY / max : 0);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    document.querySelectorAll(".team-card, .script-card, .coming-soon").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+            const box = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - box.left) + "px");
+            card.style.setProperty("--my", (e.clientY - box.top) + "px");
+        });
+    });
+
+    if ("IntersectionObserver" in window) {
+        const revealer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in");
+                    revealer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".team-section > :not(.team-container), .team-card, .section > *")
+            .forEach((el) => {
+                const i = Array.from(el.parentElement.children).indexOf(el);
+                el.style.setProperty("--d", (Math.min(i, 5) * (el.classList.contains("team-card") ? 0.12 : 0.08)) + "s");
+                el.classList.add("reveal");
+                revealer.observe(el);
+            });
+
+        const links = document.querySelectorAll(".nav-links a[href^='#']");
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                links.forEach((a) => a.classList.toggle(
+                    "active", a.getAttribute("href") === "#" + entry.target.id));
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+
+        document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
+    }
+
+
+    /* =====================================
+       F7 PRIME - TILT + CURSOR LIGHT
+    ===================================== */
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (fine && !calm) {
+        document.querySelectorAll(".team-card").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+                const b = card.getBoundingClientRect();
+                const x = (e.clientX - b.left) / b.width - 0.5;
+                const y = (e.clientY - b.top) / b.height - 0.5;
+                card.style.setProperty("--ry", (x * 8) + "deg");
+                card.style.setProperty("--rx", (-y * 8) + "deg");
+            });
+            card.addEventListener("pointerleave", () => {
+                card.style.removeProperty("--rx");
+                card.style.removeProperty("--ry");
+            });
+        });
+
+        const glow = document.createElement("div");
+        glow.className = "cursor-glow";
+        document.querySelector(".background-effects").appendChild(glow);
+
+        let tx = window.innerWidth / 2, ty = window.innerHeight / 3, x = tx, y = ty;
+        window.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+
+        (function follow() {
+            x += (tx - x) * 0.08;
+            y += (ty - y) * 0.08;
+            glow.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            requestAnimationFrame(follow);
+        })();
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
